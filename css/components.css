@@ -1,0 +1,193 @@
+/* ============================================================================
+   A.R.G.O.S. FIN-OPS — COMPONENTES FINTECH PREMIUM
+   ============================================================================ */
+
+/* Cartão Hero Principal (Patrimônio & Conta) */
+.fintech-hero-card {
+    background: linear-gradient(135deg, #2D3829 0%, #17191C 58%, #23262D 100%);
+    border: 1px solid rgba(246, 239, 228, 0.13);
+    box-shadow: 0 24px 48px -18px rgba(17, 20, 18, 0.48);
+    position: relative;
+    overflow: hidden;
+}
+.fintech-hero-card::before {
+    content: '';
+    position: absolute;
+    left: -70px;
+    top: -80px;
+    width: 240px;
+    height: 240px;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.16) 0%, transparent 70%);
+    pointer-events: none;
+}
+.fintech-hero-card::after {
+    content: '';
+    position: absolute;
+    right: -60px;
+    bottom: -70px;
+    width: 240px;
+    height: 240px;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(217, 98, 52, 0.30) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* Cartão Físico de Crédito */
+.physical-credit-card {
+    background: linear-gradient(135deg, #3A5A83 0%, #68588E 52%, #191B20 100%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 22px 42px -16px rgba(64, 98, 141, 0.45);
+    position: relative;
+    overflow: hidden;
+}
+.physical-credit-card::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -20%;
+    width: 230px;
+    height: 230px;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(217, 98, 52, 0.34) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* Cartão Físico de Débito / Conta */
+.physical-debit-card {
+    background: linear-gradient(135deg, #2E3B2B 0%, #385880 62%, #191B20 100%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 22px 42px -16px rgba(51, 63, 47, 0.45);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Chip Metálico */
+.chip-metallic {
+    background: linear-gradient(135deg, #F6EFE4 0%, #E0A26D 45%, #D96234 75%, #F6EFE4 100%);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+/* Cartões KPI Interativos */
+.fintech-kpi-card {
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.fintech-kpi-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(217, 98, 52, 0.35);
+}
+
+/* Botões Táteis */
+.fintech-press {
+    transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.15s ease, background-color 0.15s ease;
+}
+.fintech-press:active {
+    transform: scale(0.96);
+}
+
+/* Transição Suave de Abas */
+.tab-content {
+    animation: fintechFadeUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes fintechFadeUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Modo Privacidade (Ocultar Saldos em Público) */
+body.privacy-masked .maskable-value {
+    filter: blur(8px);
+    user-select: none;
+    pointer-events: none;
+    transition: filter 0.2s ease;
+}
+
+/* Inputs com Foco Elegante */
+input:focus, select:focus, textarea:focus {
+    border-color: var(--color-orange) !important;
+    box-shadow: 0 0 0 3px rgba(217, 98, 52, 0.14);
+}
+
+/* Toast Notification Flutuante */
+#finopsToastContainer {
+    position: fixed;
+    top: calc(var(--sat) + 1rem);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    pointer-events: none;
+    width: min(92vw, 420px);
+}
+.finops-toast {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.75rem 1rem;
+    border-radius: 1rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: var(--shadow-elevated);
+    animation: toastIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    width: 100%;
+}
+.finops-toast.toast-ok {
+    background: rgba(24, 34, 28, 0.92);
+    color: #ECFDF5;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+}
+.finops-toast.toast-warn {
+    background: rgba(42, 26, 18, 0.94);
+    color: #FFF7ED;
+    border: 1px solid rgba(217, 98, 52, 0.45);
+}
+.finops-toast.toast-err {
+    background: rgba(48, 18, 22, 0.94);
+    color: #FEF2F2;
+    border: 1px solid rgba(239, 68, 68, 0.45);
+}
+@keyframes toastIn {
+    from { opacity: 0; transform: translateY(-12px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Barra Offline */
+#offlineBanner {
+    background: linear-gradient(90deg, #333F2F, #D96234);
+    color: #F6EFE4;
+}
+
+/* Desktop Sidebar Active Indicator */
+.desktop-nav-btn {
+    position: relative;
+}
+.desktop-nav-btn.nav-active {
+    background-color: rgba(217, 98, 52, 0.16);
+    color: #D96234;
+}
+.desktop-nav-btn.nav-active::before {
+    content: '';
+    position: absolute;
+    left: -14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 22px;
+    border-radius: 0 4px 4px 0;
+    background-color: #D96234;
+}
+
+/* Mobile Tab Bar Active State */
+.mobile-tab-btn.nav-active {
+    color: #D96234;
+}
+.mobile-tab-btn.nav-active .tab-icon-wrap {
+    background-color: rgba(217, 98, 52, 0.14);
+}

@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+    /* Identidade A.R.G.O.S. Fin Ops */
+    --color-orange: #D96234;
+    --color-orange-hover: #C25328;
+    --color-olive: #333F2F;
+    --color-lavender: #706194;
+    --color-steel: #40628D;
+    --color-offwhite: #F6EFE4;
+    --color-graphite: #16171A;
+    --color-graphite-panel: #222429;
+    --color-emerald: #10B981;
+    --color-danger: #EF4444;
+
+    /* Tokens Semânticos (Light padrão) */
+    --bg-canvas: #F6EFE4;
+    --bg-panel: #FFFFFF;
+    --bg-panel-glass: rgba(255, 255, 255, 0.84);
+    --bg-input: #F4EDE2;
+    --text-primary: #1B1C1E;
+    --text-muted: #5F5B55;
+    --border-subtle: rgba(51, 63, 47, 0.11);
+    --border-strong: rgba(51, 63, 47, 0.18);
+    --shadow-card: 0 10px 30px -12px rgba(27, 28, 30, 0.08), 0 1px 3px rgba(27, 28, 30, 0.04);
+    --shadow-elevated: 0 22px 45px -18px rgba(27, 28, 30, 0.22);
+
+    /* Safe Areas iOS / iPhone */
+    --sat: env(safe-area-inset-top, 0px);
+    --sab: env(safe-area-inset-bottom, 0px);
+    --sal: env(safe-area-inset-left, 0px);
+    --sar: env(safe-area-inset-right, 0px);
+
+    /* Dimensões de Layout */
+    --header-height: 4.5rem;
+    --tabbar-height: 4.25rem;
+}
+
+body.dark-mode {
+    --bg-canvas: #141518;
+    --bg-panel: #1E2025;
+    --bg-panel-glass: rgba(30, 32, 37, 0.84);
+    --bg-input: #16181C;
+    --text-primary: #F6EFE4;
+    --text-muted: #9E9990;
+    --border-subtle: rgba(246, 239, 228, 0.08);
+    --border-strong: rgba(246, 239, 228, 0.14);
+    --shadow-card: 0 12px 32px -14px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-elevated: 0 24px 50px -16px rgba(0, 0, 0, 0.72);
+}
+
+html {
+    background-color: var(--bg-canvas);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: none;
+}
+
+.font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Superfícies & Utilitários Semânticos */
+.bg-panel {
+    background-color: var(--bg-panel);
+    border-color: var(--border-subtle);
+    box-shadow: var(--shadow-card);
+}
+
+.bg-panel-glass {
+    background-color: var(--bg-panel-glass);
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border-color: var(--border-subtle);
+}
+
+.bg-input {
+    background-color: var(--bg-input);
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+}
+
+.text-muted {
+    color: var(--text-muted);
+}
+
+.border-subtle {
+    border-color: var(--border-subtle);
+}
+
+/* Cores de Marca */
+.bg-brand-orange { background-color: var(--color-orange); }
+.hover-brand-orange:hover { background-color: var(--color-orange-hover); }
+.text-brand-orange { color: var(--color-orange); }
+.border-brand-orange { border-color: var(--color-orange); }
+
+.bg-brand-olive { background-color: var(--color-olive); }
+.text-brand-olive { color: var(--color-olive); }
+
+.bg-brand-lavender { background-color: var(--color-lavender); }
+.text-brand-lavender { color: var(--color-lavender); }
+
+.bg-brand-steel { background-color: var(--color-steel); }
+.text-brand-steel { color: var(--color-steel); }
+
+/* Scrollbar Sutil */
+.custom-scrollbar::-webkit-scrollbar { width: 5px; height: 5px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(112, 97, 148, 0.32);
+    border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(217, 98, 52, 0.55);
+}

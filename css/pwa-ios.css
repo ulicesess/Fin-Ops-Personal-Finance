@@ -1,0 +1,127 @@
+/* ============================================================================
+   A.R.G.O.S. FIN-OPS — OTIMIZAÇÕES PWA & iPHONE (iOS SAFARI / STANDALONE)
+   ============================================================================ */
+
+/* Cabeçalho com suporte a Notch / Dynamic Island */
+.ios-header {
+    padding-top: max(0.65rem, var(--sat));
+    padding-left: max(1rem, var(--sal));
+    padding-right: max(1rem, var(--sar));
+    min-height: calc(var(--header-height) + var(--sat));
+}
+
+/* Espaço inferior reservado para Tab Bar + Home Indicator no iPhone */
+.ios-main-scroll {
+    padding-bottom: calc(var(--tabbar-height) + var(--sab) + 1.75rem);
+}
+@media (min-width: 768px) {
+    .ios-main-scroll {
+        padding-bottom: 2rem;
+    }
+}
+
+/* Bottom Tab Bar Nativa iPhone */
+.ios-tab-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    padding-bottom: max(0.45rem, var(--sab));
+    padding-left: max(0.5rem, var(--sal));
+    padding-right: max(0.5rem, var(--sar));
+    padding-top: 0.4rem;
+    border-top-width: 1px;
+    box-shadow: 0 -10px 30px -12px rgba(0, 0, 0, 0.16);
+}
+
+/* Botão Central Elevado "Lançar IA" na Tab Bar Mobile */
+.ios-fab-launch {
+    width: 3.15rem;
+    height: 3.15rem;
+    margin-top: -1.35rem;
+    border-radius: 1.15rem;
+    background: linear-gradient(135deg, #E27143 0%, #D96234 55%, #B84920 100%);
+    box-shadow: 0 10px 24px -6px rgba(217, 98, 52, 0.65);
+    border: 3px solid var(--bg-panel);
+}
+
+/* Bottom Sheet Mobile (Menu "Mais" & Modais estilo iOS) */
+.ios-sheet-backdrop {
+    animation: fadeInBg 0.18s ease-out;
+}
+.ios-sheet-panel {
+    padding-bottom: max(1.25rem, var(--sab));
+    animation: sheetUp 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes fadeInBg {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes sheetUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Evita Zoom Automático do Safari iOS ao tocar em inputs (<16px) */
+@media (max-width: 767px) {
+    input[type="text"],
+    input[type="number"],
+    input[type="password"],
+    input[type="search"],
+    input[type="email"],
+    select,
+    textarea {
+        font-size: 16px !important;
+        line-height: 1.35;
+    }
+
+    /* Modais se comportam como Bottom Sheets ergonômicos no iPhone */
+    .ios-modal-shell {
+        align-items: flex-end !important;
+        padding: 0 !important;
+    }
+    .ios-modal-card {
+        border-bottom-left-radius: 0 !important;
+        border-bottom-right-radius: 0 !important;
+        border-top-left-radius: 1.75rem !important;
+        border-top-right-radius: 1.75rem !important;
+        max-height: 92dvh;
+        overflow-y: auto;
+        padding-bottom: calc(1.5rem + var(--sab)) !important;
+    }
+
+    /* Altura correta no chat usando dvh (teclado virtual iPhone) */
+    .ios-chat-height {
+        height: calc(100dvh - var(--header-height) - var(--tabbar-height) - var(--sat) - var(--sab) - 2rem);
+    }
+}
+
+/* Modo Standalone (quando instalado na Tela de Início do iPhone) */
+@media (display-mode: standalone) {
+    .hide-when-standalone {
+        display: none !important;
+    }
+}
+
+/* Alvos de toque mínimos Apple HIG (44px) */
+.touch-target {
+    min-width: 44px;
+    min-height: 44px;
+}
+
+/* Impressão / Exportar PDF Limpo (Aba Relatórios) */
+@media print {
+    aside, header, #iosTabBar, #modalMaisSheet, #finopsToastContainer, #offlineBanner, button {
+        display: none !important;
+    }
+    body {
+        background: #FFFFFF !important;
+        color: #111111 !important;
+    }
+    .bg-panel {
+        box-shadow: none !important;
+        border: 1px solid #DDD !important;
+        break-inside: avoid;
+    }
+}

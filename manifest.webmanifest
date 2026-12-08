@@ -1,0 +1,65 @@
+{
+  "id": "./",
+  "name": "A.R.G.O.S. Fin Ops — Controle Financeiro Preditivo",
+  "short_name": "Fin Ops",
+  "description": "Fintech pessoal e familiar com Burn Rate, Cartões, Simulador Posso Comprar?, Cofre de Garantias e IA integrada ao Google Sheets.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#141518",
+  "theme_color": "#F6EFE4",
+  "categories": ["finance", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Lançar com IA",
+      "short_name": "Lançar",
+      "description": "Registrar gasto ou receita por voz, foto ou texto",
+      "url": "./index.html?acao=lancar",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Meus Cartões",
+      "short_name": "Cartões",
+      "description": "Ver faturas abertas, parcelas e limite disponível",
+      "url": "./index.html?aba=cartoes",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Posso Comprar?",
+      "short_name": "Simulador",
+      "description": "Simular compra à vista ou parcelada",
+      "url": "./index.html?aba=simulador",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
